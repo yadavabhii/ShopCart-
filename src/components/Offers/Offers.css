@@ -1,0 +1,197 @@
+.offers {
+  width: 70%;
+  height: 70vh;
+  display: flex;
+  margin: auto;
+  padding: 0px 120px;
+  margin-bottom: 140px;
+  background: linear-gradient(180deg, #fde1ff 0%, #e1ffea22 60%);
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.offers-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.offers-left h1 {
+  color: #171717;
+  font-size: 50px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.offers-left p {
+  color: #171717;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.offers-left button {
+  width: 200px;
+  height: 50px;
+  border-radius: 35px;
+  background-color: #ff4141;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  margin-top: 30px;
+  transition: background-color 0.3s ease;
+
+}
+
+.offers-left button:hover {
+  background-color: #e03838;
+}
+
+.offers-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.offers-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* --- Responsive Design --- */
+
+
+@media (max-width: 1200px) {
+  .offers {
+    width: 80%;
+    padding: 0px 80px;
+    margin-bottom: 120px;
+  }
+
+  .offers-left h1 {
+    font-size: 45px;
+  }
+
+  .offers-left p {
+    font-size: 18px;
+  }
+
+  .offers-left button {
+    width: 180px;
+    height: 45px;
+    font-size: 18px;
+  }
+}
+
+/* For devices with a max-width of 1024px (your original breakpoint) */
+@media (max-width: 1024px) {
+  .offers {
+    padding: 0px 60px;
+    margin-bottom: 80px;
+    height: auto;
+    text-align: center;
+  }
+
+  .offers-left,
+  .offers-right {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .offers-left h1 {
+    font-size: 40px;
+    margin-top: 30px;
+  }
+
+  .offers-left p {
+    font-size: 16px;
+  }
+
+  .offers-left button {
+    margin: 30px auto 40px;
+  }
+
+  .offers-right {
+    margin-top: 20px;
+  }
+
+  .offers-right img {
+    max-width: 60%;
+    height: auto;
+  }
+}
+
+/* For devices with a max-width of 768px (e.g., tablets in portrait, large phones) */
+@media (max-width: 768px) {
+  .offers {
+    width: 90%;
+    padding: 0px 30px;
+    margin-bottom: 60px;
+    border-radius: 15px;
+  }
+
+  .offers-left h1 {
+    font-size: 35px;
+  }
+
+  .offers-left p {
+    font-size: 14px;
+  }
+
+  .offers-left button {
+    width: 160px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .offers-right img {
+    max-width: 70%;
+  }
+}
+
+/* For devices with a max-width of 480px (e.g., most mobile phones) */
+@media (max-width: 480px) {
+  .offers {
+    width: 95%;
+    flex-direction: column;
+    padding: 0px 15px;
+    margin-bottom: 40px;
+    border-radius: 10px;
+  }
+
+  .offers-left h1 {
+    font-size: 25px;
+    margin-top: 30px;
+  }
+
+  .offers-left p {
+    font-size: 12px;
+  }
+
+  .offers-left button {
+    width: 140px;
+    height: 35px;
+    font-size: 14px;
+    margin: 20px auto 30px;
+  }
+
+  .offers-right img {
+    max-width: 80%;
+  }
+}
+
+@media (max-width: 375px) {
+  .offers-left h1 {
+    font-size: 24px;
+  }
+
+  .offers-left p {
+    font-size: 12px;
+  }
+}

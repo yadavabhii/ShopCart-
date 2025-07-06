@@ -1,0 +1,212 @@
+.loginsignup {
+  width: 100%;
+  min-height: 80vh;
+  background: #fce3fe;
+  padding: 70px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.loginsignup-container {
+  width: 400px;
+  max-width: 90%;
+  background: white;
+  padding: 30px 50px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.loginsignup-container h1 {
+  margin: 20px 0px;
+  color: #171717;
+  text-align: center;
+}
+
+.loginsignup-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.loginsignup-fields input {
+  height: 50px;
+  width: 100%;
+  padding-left: 20px;
+  border: 1px solid #c9c9c9;
+  outline: none;
+  color: #5c5c5c;
+  font-size: 16px;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.loginsignup-container button {
+  width: 100%;
+  height: 50px;
+  color: white;
+  background: #ff4141;
+  margin-top: 30px;
+  border: none;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.loginsignup-container button:hover {
+  background: #e03838;
+}
+
+.loginsignup-login {
+  margin-top: 20px;
+  color: #5c5c5c;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.loginsignup-login span {
+  color: #ff4141;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.loginsignup-agree {
+  display: flex;
+  align-items: center;
+  margin-top: 25px;
+  gap: 10px;
+  color: #5c5c5c;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.loginsignup-agree input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+}
+
+@media (max-width: 768px) {
+  .loginsignup {
+    padding: 50px 0;
+  }
+
+  .loginsignup-container {
+    /* width: 90%; */
+    padding: 25px 30px;
+    height: auto;
+  }
+
+  .loginsignup-container h1 {
+    font-size: 28px;
+    margin: 15px 0;
+  }
+
+  .loginsignup-fields {
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .loginsignup-fields input {
+    height: 45px;
+    font-size: 15px;
+  }
+
+  .loginsignup-container button {
+    height: 45px;
+    font-size: 18px;
+    margin-top: 25px;
+  }
+
+  .loginsignup-login,
+  .loginsignup-agree {
+    font-size: 15px;
+    gap: 8px;
+  }
+
+  .loginsignup-agree input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .loginsignup {
+    padding: 30px 0;
+  }
+
+  .loginsignup-container {
+    width: 80%;
+    padding: 20px 25px;
+    border-radius: 10px;
+  }
+
+  .loginsignup-container h1 {
+    font-size: 24px;
+    margin: 10px 0;
+  }
+
+  .loginsignup-fields {
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .loginsignup-fields input {
+    height: 40px;
+    font-size: 14px;
+    padding-left: 15px;
+  }
+
+  .loginsignup-container button {
+    height: 40px;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .loginsignup-login,
+  .loginsignup-agree {
+    font-size: 14px;
+    gap: 6px;
+  }
+
+  .loginsignup-agree input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    min-height: 14px;
+  }
+}
+
+@media (max-width: 375px) {
+  .loginsignup-container {
+    padding: 15px 20px;
+  }
+
+  .loginsignup-container h1 {
+    font-size: 20px;
+  }
+
+  .loginsignup-fields input {
+    height: 38px;
+    font-size: 13px;
+  }
+
+  .loginsignup-container button {
+    height: 38px;
+    font-size: 15px;
+  }
+
+  .loginsignup-login,
+  .loginsignup-agree {
+    font-size: 13px;
+  }
+}
