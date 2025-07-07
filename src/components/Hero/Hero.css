@@ -40,7 +40,6 @@
 .hero-hand-icon img {
   width: 100px;
   height: auto;
-  /* Maintain aspect ratio */
 }
 
 .hero-latest-btn {
@@ -113,6 +112,11 @@
 }
 
 @media (max-width: 1024px) {
+  .hero {
+    padding: 10px;
+    min-height: auto;
+  }
+
   .hero-left {
     padding-left: 60px;
     gap: 6px;
