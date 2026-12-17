@@ -1,0 +1,231 @@
+.newslatter {
+  width: 65%;
+  height: 40vh;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0px 120px;
+  margin-bottom: 140px;
+  background: linear-gradient(180deg, #fde1ff 0%, #e1ffea22 60%);
+  gap: 20px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.newslatter h1 {
+  color: #454545;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.newslatter p {
+  color: #454545;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.newslatter form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  width: 700px;
+  height: 50px;
+  border-radius: 80px;
+  border: 1px solid #e3e3e3;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.newslatter form input {
+  flex-grow: 1;
+  margin-left: 30px;
+  height: 100%;
+  padding: 0px 20px;
+  border-radius: 80px;
+  border: none;
+  outline: none;
+  color: #616161;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.newslatter form button {
+  flex-shrink: 0;
+  width: 200px;
+  height: 100%;
+  border-radius: 80px;
+  border: none;
+  background: #171717;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.newslatter form button:hover {
+  background: #333;
+}
+
+@media (max-width: 1280px) {
+  .newslatter {
+    width: 75%;
+    padding: 0px 80px;
+    margin-bottom: 120px;
+  }
+
+  .newslatter h1 {
+    font-size: 36px;
+  }
+
+  .newslatter form {
+    width: 600px;
+    height: 48px;
+  }
+
+  .newslatter form input {
+    font-size: 15px;
+    margin-left: 25px;
+  }
+
+  .newslatter form button {
+    width: 180px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .newslatter {
+    width: 85%;
+    padding: 0px 60px;
+    margin-bottom: 100px;
+    height: 35vh;
+    gap: 15px;
+  }
+
+  .newslatter h1 {
+    font-size: 32px;
+    margin-top: 40px;
+  }
+
+  .newslatter p {
+    font-size: 16px;
+  }
+
+  .newslatter form {
+    width: 500px;
+    height: 50px;
+  }
+
+  .newslatter form input {
+    font-size: 15px;
+    margin-left: 20px;
+  }
+
+  .newslatter form button {
+    width: 160px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .newslatter {
+    width: 90%;
+    padding: 0px 30px;
+    margin-bottom: 80px;
+    height: auto;
+  }
+
+  .newslatter h1 {
+    font-size: 28px;
+    margin-top: 30px;
+  }
+
+  .newslatter p {
+    font-size: 15px;
+  }
+
+  .newslatter form {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    flex-direction: column;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    gap: 10px;
+  }
+
+  .newslatter form input {
+    width: 100%;
+    margin-left: 0;
+    border-radius: 80px;
+    border: 1px solid #e3e3e3;
+    background: white;
+    height: 40px;
+    padding: 0px 15px;
+  }
+
+  .newslatter form button {
+    width: 100%;
+    height: 40px;
+    border-radius: 80px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .newslatter {
+    padding: 0px 15px;
+    margin-bottom: 60px;
+    gap: 10px;
+    border-radius: 10px;
+  }
+
+  .newslatter h1 {
+    font-size: 22px;
+    margin-top: 20px;
+  }
+
+  .newslatter p {
+    font-size: 14px;
+  }
+
+  .newslatter form {
+    max-width: 300px;
+    height: auto;
+  }
+
+  .newslatter form input,
+  .newslatter form button {
+    font-size: 13px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 375px) {
+  .newslatter h1 {
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .newslatter p {
+    font-size: 13px;
+  }
+
+  .newslatter form {
+    max-width: 250px;
+  }
+
+  .newslatter form input,
+  .newslatter form button {
+    font-size: 12px;
+    height: 35px;
+  }
+}

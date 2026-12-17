@@ -1,0 +1,123 @@
+.new-collections {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 100px;
+}
+
+.new-collections h1 {
+  color: #171717;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.new-collections hr {
+  width: 300px;
+  height: 3px;
+  border-radius: 10px;
+  background: #252525;
+}
+
+.new-collections .collections {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 30px;
+  margin-top: 50px;
+}
+
+/* Responsive adjustments */
+
+/* For screens smaller than 1200px (e.g., smaller desktops, large tablets) */
+@media (max-width: 1200px) {
+  .new-collections h1 {
+    font-size: 28px;
+  }
+
+  .new-collections hr {
+    width: 250px;
+  }
+
+  .new-collections .collections {
+    gap: 25px;
+    margin-top: 40px;
+  }
+}
+
+/* For screens smaller than 1024px (e.g., tablets) */
+@media (max-width: 1024px) {
+  .new-collections {
+    margin-bottom: 80px;
+  }
+
+  .new-collections h1 {
+    font-size: 26px;
+  }
+
+  .new-collections hr {
+    width: 200px;
+  }
+
+  .new-collections .collections {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+  }
+}
+
+/* For screens smaller than 768px (e.g., larger mobile devices, small tablets) */
+@media (max-width: 768px) {
+  .new-collections {
+    margin-bottom: 60px;
+  }
+
+  .new-collections h1 {
+    font-size: 24px;
+  }
+
+  .new-collections hr {
+    width: 180px;
+  }
+
+  .new-collections .collections {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    /* Change to 2 columns */
+    gap: 15px;
+    margin-top: 25px;
+  }
+}
+
+/* For screens smaller than 480px (e.g., most mobile phones) */
+@media (max-width: 480px) {
+  .new-collections {
+    padding-left: 40px;
+    margin-bottom: 30px;
+  }
+
+  .new-collections h1 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .new-collections hr {
+    width: 150px;
+    height: 2px;
+  }
+
+  .new-collections .collections {
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+}
+
+/* For extremely small screens, if necessary */
+@media (max-width: 375px) {
+  .new-collections h1 {
+    font-size: 18px;
+  }
+
+  .new-collections hr {
+    width: 120px;
+  }
+}

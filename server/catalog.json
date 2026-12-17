@@ -1,0 +1,506 @@
+[
+  {
+    "id": 1,
+    "name": "Black Plush Jacket",
+    "category": "women",
+    "image": "product_1.png",
+    "new_price": 500,
+    "old_price": 805,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Pink Fitted Top",
+    "category": "women",
+    "image": "product_2.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Two-tone Crop Top",
+    "category": "women",
+    "image": "product_3.png",
+    "new_price": 600,
+    "old_price": 1005,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Burgundy Knit Sweater",
+    "category": "women",
+    "image": "product_4.png",
+    "new_price": 1000,
+    "old_price": 1500,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Mauve Puff-Sleeve Top",
+    "category": "women",
+    "image": "product_5.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Brown Layered Top",
+    "category": "women",
+    "image": "product_6.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Cream High-Neck Sweater",
+    "category": "women",
+    "image": "product_7.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Printed Short-Sleeve Blouse",
+    "category": "women",
+    "image": "product_8.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Pink Floral Dress",
+    "category": "women",
+    "image": "product_9.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Maroon Casual Sweater",
+    "category": "women",
+    "image": "product_10.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Black Sleeveless Crop Top",
+    "category": "women",
+    "image": "product_11.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Navy Long-Sleeve Top",
+    "category": "women",
+    "image": "product_12.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Green Hooded Jacket",
+    "category": "men",
+    "image": "product_13.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Colourblock Bomber Jacket",
+    "category": "men",
+    "image": "product_14.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Black Printed Jacket",
+    "category": "men",
+    "image": "product_15.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Red Colourblock Windbreaker",
+    "category": "men",
+    "image": "product_16.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Blue Denim Jacket",
+    "category": "men",
+    "image": "product_17.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Grey Zip Hoodie",
+    "category": "men",
+    "image": "product_18.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "White Contrast Jacket",
+    "category": "men",
+    "image": "product_19.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Navy Casual Jacket",
+    "category": "men",
+    "image": "product_20.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Green and Red Track Jacket",
+    "category": "men",
+    "image": "product_21.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "White Pullover Hoodie",
+    "category": "men",
+    "image": "product_22.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Denim Layered Jacket",
+    "category": "men",
+    "image": "product_23.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Black Biker Jacket",
+    "category": "men",
+    "image": "product_24.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Blue Graphic Hoodie",
+    "category": "kid",
+    "image": "product_25.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Black Graphic Hoodie",
+    "category": "kid",
+    "image": "product_26.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Yellow Colourblock Hoodie",
+    "category": "kid",
+    "image": "product_27.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Green Crewneck Sweatshirt",
+    "category": "kid",
+    "image": "product_28.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Teal Colourblock Hoodie",
+    "category": "kid",
+    "image": "product_29.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Olive Hooded Jacket",
+    "category": "kid",
+    "image": "product_30.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Blue Denim Jacket",
+    "category": "kid",
+    "image": "product_31.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Blue Casual Top",
+    "category": "kid",
+    "image": "product_32.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Navy Graphic Sweatshirt",
+    "category": "kid",
+    "image": "product_33.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Navy Zip Jacket",
+    "category": "kid",
+    "image": "product_34.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Black Red-Trim Jacket",
+    "category": "kid",
+    "image": "product_35.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Black and White Track Jacket",
+    "category": "kid",
+    "image": "product_36.png",
+    "new_price": 850,
+    "old_price": 1205,
+    "sizes": [
+      "6-7",
+      "8-9",
+      "10-11",
+      "12-13"
+    ]
+  }
+]
