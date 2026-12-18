@@ -1,11 +1,12 @@
 const crypto = require('node:crypto');
 const fail = (message, status = 400) => Object.assign(new Error(message), { status });
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
-function signatureValid(orderId, paymentId, signature, secret) {
+function rawSignatureValid(raw, signature, secret) {
   if (typeof signature !== 'string' || !/^[a-f0-9]{64}$/i.test(signature)) return false;
-  const expected = crypto.createHmac('sha256', secret).update(orderId + '|' + paymentId).digest();
+  const expected = crypto.createHmac('sha256', secret).update(raw).digest();
   return crypto.timingSafeEqual(expected, Buffer.from(signature, 'hex'));
 }
+function signatureValid(orderId,paymentId,signature,secret){return rawSignatureValid(orderId+'|'+paymentId,signature,secret);}
 function priceOrder(items, products) {
   if (!Array.isArray(items) || !items.length || items.length > 50) throw fail('Invalid or empty cart.');
   const seen = new Set();
@@ -22,7 +23,7 @@ function priceOrder(items, products) {
     amount += unitAmount * item.quantity;
     return { productId: product.id, name: product.name, size: item.size, quantity: item.quantity, unitAmount };
   });
-  if (!Number.isSafeInteger(amount) || amount > 100000000) throw fail('Order amount exceeds test limit.');
+  if (!Number.isSafeInteger(amount) || amount > 100000000) throw fail('Order amount exceeds configured catalog limit.');
   return { amount, lines };
 }
 function validateCustomer(c) {
@@ -36,7 +37,7 @@ function validateCustomer(c) {
   return result;
 }
 function capturedPaymentMatches(payment, order) {
-  return payment && payment.order_id === order.gatewayOrderId && payment.amount === order.amount &&
-    payment.currency === order.currency && payment.status === 'captured' && payment.method === 'upi';
+  return payment && typeof payment.id === 'string' && /^pay_[a-zA-Z0-9]+$/.test(payment.id) && payment.order_id === order.gatewayOrderId && payment.amount === order.amount &&
+    payment.currency === order.currency && payment.status === 'captured' && payment.method === 'upi' && Number(payment.amount_refunded || 0) === 0;
 }
-module.exports = { fail, hash, signatureValid, priceOrder, validateCustomer, capturedPaymentMatches };
+module.exports = { fail, hash, signatureValid, rawSignatureValid, priceOrder, validateCustomer, capturedPaymentMatches };

@@ -11,6 +11,9 @@ import Product from './Pages/Product';
 import Cart from './Pages/Cart';
 import Shop from './Pages/Shop';
 import LoginSignup from './Pages/LoginSignup';
+import AdminDashboard from './Pages/AdminDashboard';
+import AccountOrders from './Pages/AccountOrders';
+import { AccountProvider } from './Context/AccountContext';
 import Footer from './components/Footer/Footer';
 import { Catalog } from './components/Storefront/Storefront';
 import ShoppingAssistant from './components/Storefront/ShoppingAssistant';
@@ -38,8 +41,10 @@ function App() {
       <Route path="/cart" element={<Cart />} />
       <Route path="/checkout" element={<Checkout />} />
       <Route path="/login" element={<LoginSignup />} />
+      <Route path="/orders" element={<AccountOrders/>}/>
+      <Route path="/admin" element={<AdminDashboard/>}/>
       <Route path="*" element={<main className="sf-shell sf-empty"><h1>Page not found</h1><Link to="/">Return to ShopCart</Link></main>} />
     </Routes><Footer /><ShoppingAssistant />
   </BrowserRouter></div>;
 }
-export default App;
+export default function AppWithAccount(){return <AccountProvider><App/></AccountProvider>;}
