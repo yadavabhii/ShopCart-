@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { ShopContextData } from '../Context/ShopContext';
 import Breadcrum from '../components/Breadcrum/Breadcrum';
 import ProductDisplay from '../components/ProductDisplay/ProductDisplay';
+import {SaveProduct,Reviews} from '../components/Extras/Extras';
 import RelatedProducts from '../components/RelatedProducts/RelatedProducts';
 
 const Product = () => {
@@ -15,6 +16,8 @@ const Product = () => {
     <div>
       <Breadcrum product={product} />
       <ProductDisplay key={product.id} product={product} />
+      <div className="ac-shell" style={{minHeight:'auto',marginTop:0,marginBottom:24}}><SaveProduct id={product.id}/></div>
+      <Reviews key={product.id} id={product.id}/>
 
       <RelatedProducts product={product} />
     </div>

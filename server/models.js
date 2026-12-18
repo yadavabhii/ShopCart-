@@ -13,6 +13,7 @@ const lineSchema = new Schema({
   productId: Number, name: String, size: String, quantity: Number, unitAmount: Number
 }, { _id: false });
 const orderSchema = new Schema({
+  shipmentStatus: {type:String,enum:['placed','packed','shipped','delivered'],default:'placed'},
   userId: { type: Schema.Types.ObjectId, ref: 'ShopUser', index: true },
   tokenHash: { type: String, required: true, select: false, unique: true },
   items: [lineSchema],

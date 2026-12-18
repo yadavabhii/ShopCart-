@@ -3,12 +3,13 @@ import {Link} from 'react-router-dom';
 import {useAccount} from '../Context/AccountContext';
 import {api,money} from '../api';
 import './account.css';
-export function OrderList({orders}){
+import {Shipment} from '../components/Extras/Extras';
+export function OrderList({orders,onUpdate}){
   if(!orders.length)return <p className="ac-note">No orders found.</p>;
   return <div className="ac-orders">{orders.map(o=><article key={o.id} className="ac-order">
     <div className="ac-order-head"><div><strong>Order #{o.id.slice(-8).toUpperCase()}</strong><small>{o.createdAt?new Date(o.createdAt).toLocaleString('en-IN'):''}</small></div><span className={'ac-status '+(o.status==='pending'?'pending':'paid')}>{({pending:'Payment pending',demo_paid:'Demo paid',test_paid:'Test paid',live_paid:'Live payment verified'})[o.status]||o.status}</span></div>
     <div>{o.items.map((p,i)=><p key={p.productId+':'+p.size+':'+i}>{p.name} · {p.size} × {p.quantity} <span>{money(p.unitAmount*p.quantity/100)}</span></p>)}</div>
-    <div className="ac-order-total"><span>{o.mode==='demo'?'Demo order — no real payment':o.mode==='razorpay_live'?'Live order':'Test order'}</span><strong>{money(o.amount/100)}</strong></div>
+    <Shipment order={o} onUpdate={onUpdate}/><div className="ac-order-total"><span>{o.mode==='demo'?'Demo order — no real payment':o.mode==='razorpay_live'?'Live order':'Test order'}</span><strong>{money(o.amount/100)}</strong></div>
   </article>)}</div>;
 }
 export default function AccountOrders(){

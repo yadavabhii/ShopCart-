@@ -5,7 +5,7 @@ const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
 const mongoose = require('mongoose');
 const { Product, Order } = require('./models');
-const { mountAccounts, User, Session } = require('./accounts');
+const {mountAccounts,User,Session,initExtras}=require('./accounts');
 const { fail, hash, signatureValid, rawSignatureValid, priceOrder, validateCustomer, capturedPaymentMatches } = require('./payment');
 const {gatewayMode,paidStatus,loadConfig,checkLiveAmount}=require('./payment-config');
 const cfg=loadConfig(process.env);
@@ -143,7 +143,7 @@ app.use((err,_req,res,_next)=>{
 });
 async function start(){
   await mongoose.connect(process.env.MONGODB_URI||'mongodb://127.0.0.1:27017/shopcart');
-  await Promise.all([Product.init(),Order.init(),User.init(),Session.init()]);
+  await Promise.all([Product.init(),Order.init(),User.init(),Session.init(),initExtras()]);
   const port=Number(process.env.PORT||5000);
   app.listen(port,cfg.host,()=>console.log('ShopCart API ready on port '+port+' ('+mode+')'));
 }

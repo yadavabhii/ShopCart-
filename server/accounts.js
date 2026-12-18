@@ -1,4 +1,5 @@
 const express = require('express');
+const {mountExtras,initExtras}=require('./storeExtras');
 const { rateLimit } = require('express-rate-limit');
 const crypto = require('node:crypto');
 const { User, Session } = require('./accountModels');
@@ -38,7 +39,7 @@ async function beginSession(req, res, user) {
   return publicUser(user);
 }
 function orderView(o) {
-  return { id: String(o._id), items: o.items, amount: o.amount, currency: o.currency, mode: o.mode, status: o.status, createdAt: o.createdAt, paymentId: o.paymentId };
+  return {shipmentStatus:o.shipmentStatus||'placed', id: String(o._id), items: o.items, amount: o.amount, currency: o.currency, mode: o.mode, status: o.status, createdAt: o.createdAt, paymentId: o.paymentId };
 }
 function mountAccounts(app, Product, Order) {
   const auth = express.Router();
@@ -68,7 +69,7 @@ function mountAccounts(app, Product, Order) {
   });
   app.use('/api/auth', auth);
   app.get('/api/my-orders', noStore, optionalAccount, requireAccount, async (req, res) => {
-    const orders = await Order.find({ userId: req.account._id }).sort({ createdAt: -1 }).limit(100).select('items amount currency mode status createdAt paymentId').lean();
+    const orders = await Order.find({ userId: req.account._id }).sort({ createdAt: -1 }).limit(100).select('items amount currency mode status createdAt paymentId shipmentStatus').lean();
     res.json(orders.map(orderView));
   });
   // Only attach account ownership to new orders. Never trust a client-supplied user ID.
@@ -79,7 +80,7 @@ function mountAccounts(app, Product, Order) {
   const admin = express.Router();
   admin.use(noStore, originGuard, optionalAccount, requireAccount, requireAdmin);
   admin.get('/orders', async (_req, res) => {
-    const orders = await Order.find().sort({ createdAt: -1 }).limit(100).select('items amount currency mode status createdAt paymentId').lean();
+    const orders = await Order.find().sort({ createdAt: -1 }).limit(100).select('items amount currency mode status createdAt paymentId shipmentStatus').lean();
     res.json(orders.map(orderView));
   });
   admin.post('/products', async (req, res) => {
@@ -104,5 +105,6 @@ function mountAccounts(app, Product, Order) {
     res.json({ ok: true });
   });
   app.use('/api/admin', admin);
+  mountExtras(app,Product,Order,{optionalAccount,requireAccount,requireAdmin,originGuard,noStore});
 }
-module.exports = { mountAccounts, User, Session };
+module.exports={mountAccounts,User,Session,initExtras};

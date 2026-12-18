@@ -4,6 +4,7 @@ import {FiEdit2,FiTrash2,FiPlus,FiPackage,FiRefreshCw} from 'react-icons/fi';
 import {api,money} from '../api';
 import {useAccount} from '../Context/AccountContext';
 import {OrderList} from './AccountOrders';
+import {Analytics} from '../components/Extras/Extras';
 import './account.css';
 const initial={name:'',category:'men',image:'',new_price:'',old_price:'',sizes:'S, M, L, XL'};
 const fromProduct=p=>({name:p.name,category:p.category,image:p.image,new_price:p.new_price,old_price:p.old_price,sizes:p.sizes.join(', ')});
@@ -50,9 +51,10 @@ export default function AdminDashboard(){
   return <main className="ac-shell ac-dashboard">
     <div className="ac-dashboard-head"><div><p className="ac-label">SHOPCART ADMIN</p><h1>Store dashboard</h1></div><button className="ac-secondary" onClick={refresh} disabled={busy}><FiRefreshCw/> Refresh</button></div>
     <div className="ac-stats"><div><span>Catalog products</span><strong>{loaded?products.length:'—'}</strong></div><div><span>Recent orders (max 100)</span><strong>{loaded?orders.length:'—'}</strong></div><div><span>Recent paid orders (all modes)</span><strong>{loaded?orders.filter(o=>['demo_paid','test_paid','live_paid'].includes(o.status)).length:'—'}</strong></div></div>
+    {loaded&&<Analytics orders={orders}/>}
     <div className="ac-tabs"><button className={tab==='products'?'active':''} onClick={()=>setTab('products')}><FiPlus/> Products</button><button className={tab==='orders'?'active':''} onClick={()=>setTab('orders')}><FiPackage/> Orders</button></div>
     {message&&<p role="status" className="ac-success">{message} Refresh the public catalog to see changes.</p>}{error&&<p role="alert" className="ac-error">{error}</p>}
-    {tab==='orders'?<><h2>Recent orders</h2><p className="ac-note">Read-only payment status. No manual payment confirmation or refunds from this dashboard.</p>{busy&&!loaded?'Loading…':<OrderList orders={orders}/>}</>:
+    {tab==='orders'?<><h2>Recent orders</h2><p className="ac-note">Read-only payment status. No manual payment confirmation or refunds from this dashboard.</p>{busy&&!loaded?'Loading…':<OrderList orders={orders} onUpdate={patch=>setOrders(prev=>prev.map(o=>o.id===patch.id?{...o,...patch}:o))}/>}</>:
       <div className="ac-admin-grid"><section className="ac-panel"><h2>{editing?'Edit product':'Add product'}</h2><form className="ac-form" onSubmit={save}>
         <label>Name<input name="name" required maxLength={150} value={form.name} onChange={change}/></label>
         <label>Category<select name="category" value={form.category} onChange={change}><option value="men">Men</option><option value="women">Women</option><option value="kid">Kids</option></select></label>
