@@ -1,69 +1,19 @@
-import React, { useContext, useRef, useState } from 'react'
-import './Navbar.css';
+import React,{useContext,useState} from 'react';
+import {Link,NavLink,useNavigate} from 'react-router-dom';
+import {FiSearch,FiShoppingBag,FiUser,FiMenu,FiX} from 'react-icons/fi';
+import {ShopContextData} from '../../Context/ShopContext';
 import logo from '../Assets/logo.png';
-import cart_icon from '../Assets/cart_icon.png'
-import { Link } from 'react-router-dom';
-import { ShopContextData } from '../../Context/ShopContext';
-import drop_down_icon from '../Assets/dropdown_icon.png'
-
-// import { FaShoppingCart } from 'react-icons/fa';
-
-function Navbar() {
-  const [menu, setmenu] = useState("shop");
-  const menuRef = useRef();
-  const { getTotalCartItems } = useContext(ShopContextData);
-
-  const dropdown_toggle = (e) => {
-    menuRef.current.classList.toggle('nav-menu-visible');
-    e.target.classList.toggle('open')
-  }
-  return (
-    <div className='navbar'>
-      <div className="nav-logo">
-        <img src={logo} alt="Logo" className='logo' />
-        <p>ShopCart</p>
-      </div>
-      <img src={drop_down_icon} alt="" className='nav-dropdown' onClick={dropdown_toggle} />
-      <ul ref={menuRef} className="nav-menu">
-        <li onClick={() => setmenu("shop")}>
-          <Link style={{ textDecoration: "none" }}
-            to="/">Shop
-          </Link>
-          {menu === "shop" && <hr />}
-        </li>
-        <li
-          onClick={() => setmenu("mens")}>
-          <Link style={{ textDecoration: "none" }}
-            to="/mens">Men</Link>
-          {menu === "mens" && <hr />}
-        </li>
-        <li onClick={() => setmenu("womens")}>
-          <Link style={{ textDecoration: "none" }}
-            to="/womens">Women
-          </Link>
-          {menu === "womens" && <hr />}
-        </li>
-        <li onClick={() => setmenu("kids")}>
-          <Link style={{ textDecoration: "none" }}
-            to="/kids">Kids
-          </Link> {menu === "kids" && <hr />}
-        </li>
-      </ul>
-      <div className="nav-login-cart">
-        <Link style={{ textDecoration: "none" }} to="/login">
-          <button className="login-btn">Guest</button>
-        </Link>
-        <Link style={{ textDecoration: "none" }} to="/cart">
-          <img src={cart_icon} alt="Cart" className='cart-icon' />
-        </Link>
-        <div className="cart-count">{getTotalCartItems()}</div>
-      </div>
-      {/* <div className='nav-sidebar-icon' onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
-        <IoMdMenu />
-      </div> */}
-
-    </div>
-  )
+export default function Navbar(){
+  const {getTotalCartItems}=useContext(ShopContextData);
+  const [search,setSearch]=useState('');
+  const [open,setOpen]=useState(false);
+  const navigate=useNavigate();
+  const submit=e=>{e.preventDefault();navigate('/search?q='+encodeURIComponent(search.trim()));setOpen(false);};
+  return <header className="sf-header"><div className="sf-nav">
+    <Link className="sf-brand" to="/" onClick={()=>setOpen(false)}><img src={logo} alt=""/><span>ShopCart<span>.</span></span></Link>
+    <button className="sf-menu-toggle" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} onClick={()=>setOpen(o=>!o)}>{open?<FiX/>:<FiMenu/>}</button>
+    <nav aria-label="Main navigation" className={'sf-navlinks '+(open?'open':'')}>{[['/','Shop'],['/mens','Men'],['/womens','Women'],['/kids','Kids']].map(([route,label])=><NavLink key={route} end={route==='/'} to={route} onClick={()=>setOpen(false)}>{label}</NavLink>)}</nav>
+    <form className="sf-navsearch" onSubmit={submit}><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search for styles, products…" aria-label="Search entire store"/><button aria-label="Search"><FiSearch/></button></form>
+    <div className="sf-nav-actions"><Link to="/login" aria-label="Guest account"><FiUser/><span>Guest</span></Link><Link to="/cart" aria-label={'Bag, '+getTotalCartItems()+' items'} className="sf-bag"><FiShoppingBag/><span>Bag</span><b>{getTotalCartItems()}</b></Link></div>
+  </div></header>;
 }
-
-export default Navbar

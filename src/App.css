@@ -1,5 +1,172 @@
+/* Google Fonts */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+
+/* Global Variables */
+
+:root {
+    --sf-ink: #262b27;
+    --sf-muted: #686e66;
+    --sf-accent: #a54936;
+    --sf-line: #e9e6e0;
+    --sf-paper: #faf9f6;
+
+    --font-primary: 'DM Sans', 'Segoe UI', sans-serif;
+    --font-heading: 'Playfair Display', Georgia, serif;
+}
+
+
+/* Global Reset */
+
 * {
-  font-family: 'Poppins', sans-serif;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+}
+
+
+/* Smooth Scrolling */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* Website Body */
+
+body {
+    font-family: var(--font-primary);
+    color: var(--sf-ink);
+    background: #ffffff;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Headings */
+
+h1,
+h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* Form Elements */
+
+button,
+input,
+select,
+textarea {
+    font-family: var(--font-primary);
+    font-size: inherit;
+}
+
+
+/* Buttons */
+
+button {
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    transition: background-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* Links */
+
+a {
+    color: inherit;
+}
+
+
+/* Images */
+
+img {
+    max-width: 100%;
+}
+
+
+/* Text Selection */
+
+::selection {
+    background: var(--sf-accent);
+    color: #ffffff;
+}
+
+
+/* Keyboard Focus */
+
+:focus-visible {
+    outline: 3px solid #b75c48;
+    outline-offset: 3px;
+}
+
+
+/* Scrollbar Style */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f5f5f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b9b9b9;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--sf-accent);
+}
+
+
+/* Mobile Responsive Fonts */
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 14px;
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    button {
+        transition: none;
+    }
+
 }

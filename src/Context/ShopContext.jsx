@@ -1,13 +1,8 @@
 import React, {createContext, useEffect, useState} from 'react';
 import {api} from '../api';
+import {readCart} from './cartStorage';
 const ShopContextData = createContext(null);
 const images = require.context('../components/Assets', false, /^\.\/product_\d+\.png$/);
-function readCart() {
-  try {
-    const saved = JSON.parse(localStorage.getItem('shopcart-v2-cart') || '{}');
-    return Object.fromEntries(Object.entries(saved).filter(([key,q]) => /^\d+:[\w-]+$/.test(key) && Number.isInteger(q) && q > 0 && q <= 10));
-  } catch { return {}; }
-}
 const ShopContextProvider = ({children}) => {
   const [all_products,setProducts] = useState([]);
   const [cartItems,setCartItems] = useState(readCart);
